@@ -205,18 +205,14 @@
       color: var(--fg);
     }
     .code-body {
+      margin: 0;
       padding: 14px 16px;
       overflow-x: auto;
       font-family: var(--mono);
       font-size: 13px;
       line-height: 1.55;
     }
-    .code-line {
-      display: grid;
-      grid-template-columns: 30px 1fr;
-    }
-    .code-line span:last-child { white-space: pre; }
-    .ln { color: #4C566A; user-select: none; }
+    .ln { color: #4C566A; user-select: none; margin-right: 12px; }
     .tok-dir { color: #EBCB8B; font-weight: 700; }
     .tok-kw { color: #81A1C1; }
     .tok-fn { color: #88C0D0; }
@@ -311,21 +307,19 @@
         <div class="editor-tabbar">
           <div class="editor-tab">hello.cat</div>
         </div>
-        <div class="code-body">
-          <div class="code-line"><span class="ln">01</span><span><span class="tok-dir">#name</span> <span class="tok-str">"Hello"</span></span></div>
-          <div class="code-line"><span class="ln">02</span><span><span class="tok-dir">#icon</span> <span class="tok-num">24</span>x<span class="tok-num">24</span></span></div>
-          <div class="code-line"><span class="ln">03</span><span>&nbsp;</span></div>
-          <div class="code-line"><span class="ln">04</span><span><span class="tok-kw">int</span> x = <span class="tok-num">8</span></span></div>
-          <div class="code-line"><span class="ln">05</span><span><span class="tok-kw">while</span> (<span class="tok-num">1</span>) {</span></div>
-          <div class="code-line"><span class="ln">06</span><span>  <span class="tok-fn">clear</span>()</span></div>
-          <div class="code-line"><span class="ln">07</span><span>  <span class="tok-fn">rect</span>(x, <span class="tok-num">26</span>, <span class="tok-num">14</span>, <span class="tok-num">14</span>)</span></div>
-          <div class="code-line"><span class="ln">08</span><span>  <span class="tok-fn">text</span>(<span class="tok-num">4</span>, <span class="tok-num">4</span>, <span class="tok-str">"Hello from catnode!"</span>)</span></div>
-          <div class="code-line"><span class="ln">09</span><span>  <span class="tok-fn">show</span>()</span></div>
-          <div class="code-line"><span class="ln">10</span><span>  <span class="tok-kw">if</span> (<span class="tok-fn">btn_click</span>(OK)) <span class="tok-kw">break</span></span></div>
-          <div class="code-line"><span class="ln">11</span><span>  x = (x + <span class="tok-num">2</span>) % <span class="tok-num">110</span></span></div>
-          <div class="code-line"><span class="ln">12</span><span>  <span class="tok-fn">delay</span>(<span class="tok-num">40</span>)</span></div>
-          <div class="code-line"><span class="ln">13</span><span>}</span></div>
-        </div>
+        <pre class="code-body"><span class="ln">01</span><span class="tok-dir">#name</span> <span class="tok-str">"Hello"</span>
+<span class="ln">02</span><span class="tok-dir">#icon</span> <span class="tok-num">24</span>x<span class="tok-num">24</span>
+<span class="ln">03</span>
+<span class="ln">04</span><span class="tok-kw">int</span> x = <span class="tok-num">8</span>
+<span class="ln">05</span><span class="tok-kw">while</span> (<span class="tok-num">1</span>) {
+<span class="ln">06</span>  <span class="tok-fn">clear</span>()
+<span class="ln">07</span>  <span class="tok-fn">rect</span>(x, <span class="tok-num">26</span>, <span class="tok-num">14</span>, <span class="tok-num">14</span>)
+<span class="ln">08</span>  <span class="tok-fn">text</span>(<span class="tok-num">4</span>, <span class="tok-num">4</span>, <span class="tok-str">"Hello from catnode!"</span>)
+<span class="ln">09</span>  <span class="tok-fn">show</span>()
+<span class="ln">10</span>  <span class="tok-kw">if</span> (<span class="tok-fn">btn_click</span>(OK)) <span class="tok-kw">break</span>
+<span class="ln">11</span>  x = (x + <span class="tok-num">2</span>) % <span class="tok-num">110</span>
+<span class="ln">12</span>  <span class="tok-fn">delay</span>(<span class="tok-num">40</span>)
+<span class="ln">13</span>}</pre>
       </div>
     </section>
 
