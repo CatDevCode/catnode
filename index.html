@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CatOS</title>
+  <style>
+    :root {
+      --bg-sheet: rgba(34, 39, 49, 0.88);
+      --bg-deep: #1B1F27;
+      --line: #3B4252;
+      --fg: #ECEFF4;
+      --muted: #9AA5B8;
+      --frost: #88C0D0;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, "JetBrains Mono", "Fira Code", Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 0;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: transparent;
+      color: var(--fg);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bg-mountains {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: #1B1F27 url("bg-nord.jpg") center / cover no-repeat;
+      filter: brightness(0.75) contrast(1.05);
+      pointer-events: none;
+    }
+
+    .sheet {
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
+      margin: 36px auto 48px;
+      background: var(--bg-sheet);
+      border: 1px solid var(--line);
+    }
+    @media (max-width: 960px) {
+      .sheet { margin: 0 auto; border-left: none; border-right: none; }
+    }
+
+    a {
+      color: var(--frost);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+
+    .intro {
+      padding: 28px 28px 24px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: end;
+    }
+    @media (max-width: 680px) {
+      .intro { grid-template-columns: 1fr; }
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-family: var(--mono);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+    }
+    .lead {
+      margin: 0;
+      color: #CBD3E1;
+      max-width: 58ch;
+    }
+
+    .flash-link {
+      display: inline-block;
+      background: var(--frost);
+      color: #1B1F27;
+      padding: 10px 18px;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--frost);
+      white-space: nowrap;
+    }
+    .flash-link:hover {
+      background: transparent;
+      color: var(--frost);
+      text-decoration: none;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 0.44fr 0.56fr;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 780px) {
+      .split { grid-template-columns: 1fr; }
+    }
+
+    .pane {
+      padding: 24px 28px;
+    }
+    .pane:first-child {
+      border-right: 1px solid var(--line);
+    }
+    @media (max-width: 780px) {
+      .pane:first-child { border-right: none; border-bottom: 1px solid var(--line); }
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    ul.facts-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    ul.facts-list li {
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(59, 66, 82, 0.55);
+      font-size: 14px;
+      color: #D8DEE9;
+    }
+    ul.facts-list li:last-child { border-bottom: none; }
+    ul.facts-list strong {
+      font-family: var(--mono);
+      font-weight: 600;
+      color: var(--fg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 8px 9px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    th {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    tr:last-child td { border-bottom: none; }
+    code {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--frost);
+    }
+
+    .code-pane {
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 0.36fr 0.64fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 780px) {
+      .code-pane { grid-template-columns: 1fr; gap: 18px; }
+    }
+
+    .editor-win {
+      border: 1px solid var(--line);
+      background: var(--bg-deep);
+    }
+    .editor-tabbar {
+      border-bottom: 1px solid var(--line);
+      background: #242933;
+      display: flex;
+    }
+    .editor-tab {
+      padding: 8px 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      border-right: 1px solid var(--line);
+      border-top: 2px solid var(--frost);
+      background: var(--bg-deep);
+      color: var(--fg);
+    }
+    .code-body {
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .code-line {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+    }
+    .code-line span:last-child { white-space: pre; }
+    .ln { color: #4C566A; user-select: none; }
+    .tok-dir { color: #EBCB8B; font-weight: 700; }
+    .tok-kw { color: #81A1C1; }
+    .tok-fn { color: #88C0D0; }
+    .tok-str { color: #A3BE8C; }
+    .tok-num { color: #B48EAD; }
+
+    footer {
+      padding: 14px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-mountains" aria-hidden="true"></div>
+
+  <div class="sheet">
+    <section class="intro">
+      <div>
+        <h1>CatOS</h1>
+        <p class="lead">
+          Прошивка для DIY-часов и карманного мультитула на ESP32 с экраном OLED 128×64. Игры, 2FA-токены, управление курсором по BLE и движок скриптов Cat#.
+        </p>
+      </div>
+      <a class="flash-link" href="https://github.com/CatDevCode/CatOs_webflasher" target="_blank">WebFlasher</a>
+    </section>
+
+    <section class="split">
+      <div class="pane">
+        <h2>Модули</h2>
+        <ul class="facts-list">
+          <li><strong>8 игр:</strong> Дино, Nano-Doom, Змейка, Пинг-Понг, Hopper, Microcity, Рулетка, CatOsGotchi</li>
+          <li><strong>BLE Air Mouse:</strong> управление курсором через гироскоп BMI160</li>
+          <li><strong>Wi-Fi + LittleFS:</strong> загрузка файлов через веб-интерфейс и каталог CatOs-Apps</li>
+          <li><strong>Утилиты:</strong> 2FA (TOTP), калькулятор, секундомер, таймер, будильник</li>
+        </ul>
+      </div>
+
+      <div class="pane">
+        <h2>Сборки (PlatformIO)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Target</th>
+              <th>Плата</th>
+              <th>Экран</th>
+              <th>RTC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>catos_c3</code></td>
+              <td>ESP32-C3-SUPERMINI</td>
+              <td>I2C · 3 кн.</td>
+              <td>да</td>
+            </tr>
+            <tr>
+              <td><code>catos_s3</code></td>
+              <td>ESP32-S3-Mini</td>
+              <td>I2C · 3 кн.</td>
+              <td>да</td>
+            </tr>
+            <tr>
+              <td><code>catos_spi</code></td>
+              <td>ESP32 DevKit V1</td>
+              <td>SPI · 5 кн.</td>
+              <td>нет</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="code-pane">
+      <div>
+        <h2>Cat# Engine v1.0</h2>
+        <p style="margin:0;color:#B4BECE;font-size:14px">
+          Скрипты <code>.cat</code> лежат прямо в LittleFS и запускаются без перепрошивки платы. Поддерживаются переменные, условия, циклы, кнопки и примитивы рисования на OLED.
+        </p>
+      </div>
+
+      <div class="editor-win">
+        <div class="editor-tabbar">
+          <div class="editor-tab">hello.cat</div>
+        </div>
+        <div class="code-body">
+          <div class="code-line"><span class="ln">01</span><span><span class="tok-dir">#name</span> <span class="tok-str">"Hello"</span></span></div>
+          <div class="code-line"><span class="ln">02</span><span><span class="tok-dir">#icon</span> <span class="tok-num">24</span>x<span class="tok-num">24</span></span></div>
+          <div class="code-line"><span class="ln">03</span><span>&nbsp;</span></div>
+          <div class="code-line"><span class="ln">04</span><span><span class="tok-kw">int</span> x = <span class="tok-num">8</span></span></div>
+          <div class="code-line"><span class="ln">05</span><span><span class="tok-kw">while</span> (<span class="tok-num">1</span>) {</span></div>
+          <div class="code-line"><span class="ln">06</span><span>  <span class="tok-fn">clear</span>()</span></div>
+          <div class="code-line"><span class="ln">07</span><span>  <span class="tok-fn">rect</span>(x, <span class="tok-num">26</span>, <span class="tok-num">14</span>, <span class="tok-num">14</span>)</span></div>
+          <div class="code-line"><span class="ln">08</span><span>  <span class="tok-fn">text</span>(<span class="tok-num">4</span>, <span class="tok-num">4</span>, <span class="tok-str">"Hello from catnode!"</span>)</span></div>
+          <div class="code-line"><span class="ln">09</span><span>  <span class="tok-fn">show</span>()</span></div>
+          <div class="code-line"><span class="ln">10</span><span>  <span class="tok-kw">if</span> (<span class="tok-fn">btn_click</span>(OK)) <span class="tok-kw">break</span></span></div>
+          <div class="code-line"><span class="ln">11</span><span>  x = (x + <span class="tok-num">2</span>) % <span class="tok-num">110</span></span></div>
+          <div class="code-line"><span class="ln">12</span><span>  <span class="tok-fn">delay</span>(<span class="tok-num">40</span>)</span></div>
+          <div class="code-line"><span class="ln">13</span><span>}</span></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>CatDevCode</span>
+      <div class="footer-links">
+        <a href="https://github.com/CatDevCode/CatOs-Watch" target="_blank">CatOs-Watch</a>
+        <a href="https://github.com/CatDevCode/CatOs-Apps" target="_blank">CatOs-Apps</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
